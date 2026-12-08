@@ -1,0 +1,61 @@
+-- NovaBank portfolio measures
+-- Validate table and column names against the local PBIX model before use.
+
+Latest Snapshot Date =
+CALCULATE(
+    MAX(FactLoanSnapshot[SnapshotDate]),
+    REMOVEFILTERS(FactLoanSnapshot)
+)
+
+Loan Portfolio =
+VAR Cutoff = [Latest Snapshot Date]
+RETURN
+CALCULATE(
+    SUM(FactLoanSnapshot[OutstandingBalance]),
+    FactLoanSnapshot[SnapshotDate] = Cutoff
+)
+
+Overdue Portfolio =
+VAR Cutoff = [Latest Snapshot Date]
+RETURN
+CALCULATE(
+    SUM(FactLoanSnapshot[PastDueBalance]),
+    FactLoanSnapshot[SnapshotDate] = Cutoff
+)
+
+Total Provisions =
+VAR Cutoff = [Latest Snapshot Date]
+RETURN
+CALCULATE(
+    SUM(FactLoanSnapshot[ProvisionBalance]),
+    FactLoanSnapshot[SnapshotDate] = Cutoff
+)
+
+IMOR =
+DIVIDE([Overdue Portfolio], [Loan Portfolio], 0)
+
+Financial Revenue =
+CALCULATE(
+    SUM(FactFinancials[Amount]),
+    FactFinancials[FinancialCategory] IN {
+        "Intereses ganados",
+        "Comisiones"
+    }
+)
+
+Financial Costs =
+CALCULATE(
+    SUM(FactFinancials[Amount]),
+    FactFinancials[FinancialCategory] IN {
+        "Costo de fondeo",
+        "Gastos operativos",
+        "Provisiones",
+        "Impuestos"
+    }
+)
+
+Net Financial Result =
+[Financial Revenue] - [Financial Costs]
+
+Financial Margin % =
+DIVIDE([Net Financial Result], [Financial Revenue], 0)
