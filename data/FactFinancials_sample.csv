@@ -1,0 +1,13 @@
+PeriodDate,BranchID,Region,FinancialCategory,Amount,Currency
+2025-01-31,B001,Norte,Intereses ganados,5066464.46,MXN
+2025-01-31,B001,Norte,Comisiones,2369280.33,MXN
+2025-01-31,B001,Norte,Costo de fondeo,2292086.94,MXN
+2025-01-31,B001,Norte,Gastos operativos,1951273.04,MXN
+2025-01-31,B001,Norte,Provisiones,1446855.77,MXN
+2025-01-31,B001,Norte,Impuestos,1193508.85,MXN
+2025-01-31,B002,Norte,Intereses ganados,3726214.98,MXN
+2025-01-31,B002,Norte,Comisiones,1156012.63,MXN
+2025-01-31,B002,Norte,Costo de fondeo,3033731.33,MXN
+2025-01-31,B002,Norte,Gastos operativos,1606889.94,MXN
+2025-01-31,B002,Norte,Provisiones,796977.90,MXN
+2025-01-31,B002,Norte,Impuestos,404375.67,MXN
