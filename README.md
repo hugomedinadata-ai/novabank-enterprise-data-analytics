@@ -159,6 +159,29 @@ Screenshots and supporting evidence will be added under `evidence/` as the publi
 - No server names, authentication details, passwords, tokens, or personal information should be committed.
 - The Power BI report file may be maintained separately if its size or environment-specific connections make it unsuitable for source control.
 
+
+
+## Executive visual
+![NovaBank executive infographic](evidence/NovaBank_Executive_Infographic.svg)
+
+## Technical artifacts
+- [SQL bootstrap](sql/01_Bootstrap_FinancialTables.sql)
+- [Controlled validation and load](sql/02_Validate_And_Load_Financials.sql)
+- [Post-load financial diagnostic](sql/03_PostLoad_Reconciliation_Diagnostic.sql)
+- [Source-to-target row-level reconciliation](sql/04_Source_To_Target_RowLevel_Reconciliation.sql)
+- [Historical precision remediation — do not rerun](sql/05_Controlled_Precision_Correction.sql)
+- [Power BI DAX measures](docs/PowerBI_Measures.dax)
+- [Power Query QA examples](docs/PowerQuery_QA.m)
+- [CSV import guide](docs/Import_CSV_to_SQL_Server.md)
+- [Executive summary](docs/EXECUTIVE_SUMMARY.md)
+- [Project closeout and limitations](docs/FINAL_CLOSEOUT_AND_LIMITATIONS.md)
+- [Interview story](interview/INTERVIEW_STORY.md)
+
+## Visual evidence and deliverables
+The executive infographic above is a repository-native visual summary. The detailed Power BI screenshots, SQL execution screenshots, case-study PDF, and PowerPoint presentation are retained in the delivery package but are not yet attached to this GitHub repository because the available GitHub publishing connection supports text/code commits, not binary file transfer. The complete PBIX is intentionally excluded until its data connections and metadata are sanitized.
+
+See [publication checklist](docs/PUBLISH_CHECKLIST.md) for the exact status.
+
 ## About this portfolio
 
 This case study demonstrates an approach to connecting data engineering controls with financial and executive analytics. It is intended for technical reviewers, data leaders, hiring managers, and recruiters evaluating experience across Data Engineering, Data & Analytics, Data Quality, Governance, BI, and digital transformation.
