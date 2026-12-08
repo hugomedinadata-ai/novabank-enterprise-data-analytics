@@ -1,0 +1,10 @@
+flowchart TD
+    A["Synthetic Banking Sources"] --> B["Staging Layer (stg)"]
+    B --> C["Data Quality Controls (dq)"]
+    C -->|Accepted| D["Core / Financial Targets"]
+    C -->|Rejected| E["Quarantine & Review"]
+    E -->|Approved resolution| D
+    D --> F["Audit & Reconciliation"]
+    F --> G["BI / Financial Views"]
+    G --> H["Power BI Executive Reporting"]
+    F --> I["Batch & Record-Level Evidence"]
